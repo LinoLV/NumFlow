@@ -1,9 +1,18 @@
-name: Build NumFlow
+name: Build and Release NumFlow
 
 on:
   push:
     branches: [main]
+    tags: ['v*']
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release tag to create or update'
+        default: 'v0.1'
+        required: false
+
+permissions:
+  contents: write
 
 jobs:
   windows:
@@ -14,14 +23,25 @@ jobs:
         with:
           channel: stable
           cache: true
+      - name: Regenerate Windows runner files
+        shell: pwsh
+        run: |
+          if (Test-Path windows) { Remove-Item -Recurse -Force windows }
+          flutter create --platforms=windows --project-name numflow .
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
       - run: flutter build windows --release
+      - name: Package Windows build
+        shell: pwsh
+        run: |
+          $release = "build\windows\x64\runner\Release"
+          Copy-Item LICENSE "$release\LICENSE.txt"
+          Compress-Archive -Path "$release\*" -DestinationPath NumFlow-Windows-x64.zip -Force
       - uses: actions/upload-artifact@v4
         with:
           name: NumFlow-Windows
-          path: build/windows/x64/runner/Release/
+          path: NumFlow-Windows-x64.zip
 
   android:
     runs-on: ubuntu-latest
@@ -38,7 +58,43 @@ jobs:
       - run: yes | flutter doctor --android-licenses
       - run: flutter pub get
       - run: flutter build apk --release
+      - name: Rename APK
+        run: cp build/app/outputs/flutter-apk/app-release.apk NumFlow-Android.apk
       - uses: actions/upload-artifact@v4
         with:
           name: NumFlow-Android
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: NumFlow-Android.apk
+
+  release:
+    needs: [windows, android]
+    runs-on: ubuntu-latest
+    env:
+      INPUT_VERSION: ${{ github.event.inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Prepare release files
+        run: |
+          mkdir -p dist
+          cp artifacts/NumFlow-Windows/NumFlow-Windows-x64.zip dist/
+          cp artifacts/NumFlow-Android/NumFlow-Android.apk dist/
+          cp LICENSE dist/LICENSE.txt
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            VERSION="${GITHUB_REF_NAME}"
+          else
+            VERSION="${INPUT_VERSION:-v0.1}"
+          fi
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            gh release upload "$VERSION" dist/* --clobber
+          else
+            gh release create "$VERSION" dist/* \
+              --title "NumFlow $VERSION" \
+              --generate-notes \
+              --target "${GITHUB_SHA}"
+          fi
