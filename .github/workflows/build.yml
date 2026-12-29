@@ -1,16 +1,15 @@
 name: Build and Release NumFlow
 
+name: Build and Release NumFlow
+
 on:
-  push:
-    branches: [main]
-    tags: ['v*']
   workflow_dispatch:
     inputs:
       version:
         description: 'Release tag to create or update'
         default: 'v0.1'
         required: false
-
+        
 permissions:
   contents: write
 
