@@ -44,46 +44,10 @@ Use single-letter suffixes anywhere inside an expression (`1l + 10l`, `1c + 50l`
 
 > **Number Grouping:** Switch between **Indian** (`1,00,000`, default) and **International** (`100,000` / `1,000,000`) formatting anytime in Appearance settings.
 
-### ⌨️ Two Switchable Layouts
-* **Traditional:** Classic calculator keypad paired with a shortcut/function strip.
-* **Keyboard:** Editable expression field with a compact shortcut and operator keyboard.
-* **Full PC Keyboard Support:** Works in both layouts (`0–9`, `+ - * / x ^ ( ) % k l m c b t`, `Enter` to evaluate, `Backspace`, and `Esc`/`Delete` to clear).
-
-### 🧮 Math & History
-* **Operators:** `+`, `−`, `×`, `÷`, `^` (right-associative), brackets, unary signs, postfix `%` (`÷100`), grouping commas, and scientific notation.
-* **Local History:** Automatically saves your last 100 calculations locally—tap any entry to reuse it.
-
 ### 🎨 Themes & Customization
 * **6 Solid Themes:** Midnight, Graphite, Daylight, Sage, Blush Paper, Oceanic.
 * **8 Gradient Themes:** Aurora, Sunset Glow, Cosmic, Mint Breeze, Lavender Mist, Ember, Deep Sea, Golden Hour.
 * **Preferences:** Adjust display text size, shortcut strip visibility, haptic feedback, number grouping, and default layout.
-
----
-
-## Build Instructions
-
-The bundled Flutter SDK is located in `.tools/flutter` (`Flutter 3.50.4` / `Dart 3.14.4`).
-
-### Windows Executable
-``powershell
-& '.tools\flutter\bin\flutter.bat' pub get --offline
-& '.tools\flutter\bin\flutter.bat' build windows --release
-``
-> **Output:** `build\windows\x64\runner\Release\calculator.exe` *(copy `calculator.exe`, `flutter_windows.dll`, and the `data\` folder together).*
-
-### Android APK
-*(Requires Android SDK `cmdline-tools` + `platform-tools`)*
-``powershell
-& '.tools\flutter\bin\flutter.bat' build apk --release
-``
-
-### Tests & Static Analysis
-``powershell
-& '.tools\flutter\bin\flutter.bat' analyze
-& '.tools\flutter\bin\flutter.bat' test
-``
-
-> **Local Storage:** Settings and history are saved in `calculator_offline.json` inside `%APPDATA%\calculator_offline` (Windows) or `C:\Users\Windows 10/calculator_offline` (Android/Linux/macOS).
 
 ---
 
