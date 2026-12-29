@@ -2,7 +2,7 @@
 
 # NumFlow
 
-**A fast, privacy-first offline calculator built with Flutter & Dart.**
+**A fast, offline calculator built with Flutter & Dart.**
 
 ![Flutter](https://custom-icon-badges.demolab.com/badge/Flutter-3.50.4-02569B?style=for-the-badge&logo=flutter&logoColor=white)
 ![Dart](https://custom-icon-badges.demolab.com/badge/Dart-3.14.4-0175C2?style=for-the-badge&logo=dart&logoColor=white)
@@ -11,7 +11,7 @@
 
 <br/>
 
-<img src="screenshot.png" alt="NumFlow App Screenshot" width="320" />
+<img src="screenshot.png" alt="NumFlow v0.1 Screenshot" width="320" />
 
 </div>
 
@@ -64,7 +64,7 @@ Use single-letter suffixes anywhere inside an expression (`1l + 10l`, `1c + 50l`
 
 The bundled Flutter SDK is located in `.tools/flutter` (`Flutter 3.50.4` / `Dart 3.14.4`).
 
-### Windows Executable (Native, Release)
+### Windows Executable
 ``powershell
 & '.tools\flutter\bin\flutter.bat' pub get --offline
 & '.tools\flutter\bin\flutter.bat' build windows --release
