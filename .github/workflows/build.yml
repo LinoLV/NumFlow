@@ -1,7 +1,5 @@
 name: Build and Release NumFlow
 
-name: Build and Release NumFlow
-
 on:
   workflow_dispatch:
     inputs:
