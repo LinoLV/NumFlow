@@ -157,39 +157,42 @@ class _DisplayPanelState extends State<DisplayPanel> {
             ),
           ),
           const SizedBox(height: 8),
-          GestureDetector(
-            onTap: () => _copyResult(context, display),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                Expanded(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerRight,
-                    child: Text(
-                      display,
-                      maxLines: 1,
-                      textAlign: TextAlign.right,
-                      style: TextStyle(
-                        color: calc.error != null
-                            ? Colors.redAccent
-                            : palette.displayText,
-                        fontSize: (calc.hasComputedDisplay ? 44 : 32) * scale,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: -0.5,
+          SizedBox(
+            height: 60 * scale,
+            child: GestureDetector(
+              onTap: () => _copyResult(context, display),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Expanded(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerRight,
+                      child: Text(
+                        display,
+                        maxLines: 1,
+                        textAlign: TextAlign.right,
+                        style: TextStyle(
+                          color: calc.error != null
+                              ? Colors.redAccent
+                              : palette.displayText,
+                          fontSize: (calc.hasComputedDisplay ? 44 : 32) * scale,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: -0.5,
+                        ),
                       ),
                     ),
                   ),
-                ),
-                const SizedBox(width: 4),
-                IconButton(
-                  tooltip: 'Copy result',
-                  icon: Icon(Icons.copy_outlined,
-                      size: 18, color: palette.mutedText),
-                  onPressed: () => _copyResult(context, display),
-                  visualDensity: VisualDensity.compact,
-                ),
-              ],
+                  const SizedBox(width: 4),
+                  IconButton(
+                    tooltip: 'Copy result',
+                    icon: Icon(Icons.copy_outlined,
+                        size: 18, color: palette.mutedText),
+                    onPressed: () => _copyResult(context, display),
+                    visualDensity: VisualDensity.compact,
+                  ),
+                ],
+              ),
             ),
           ),
           const SizedBox(height: 10),

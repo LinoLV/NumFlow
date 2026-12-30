@@ -1,7 +1,11 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/services.dart';
+
 import 'storage.dart';
+
+const MethodChannel _platformChannel = MethodChannel('com.linolv.numflow/platform');
 
 class IoPersistence implements LocalPersistence {
   IoPersistence(this._file);
@@ -11,7 +15,7 @@ class IoPersistence implements LocalPersistence {
 
   static Future<LocalPersistence> create() async {
     try {
-      final directory = _appDataDirectory();
+      final directory = await _appDataDirectory();
       final instance = IoPersistence(
         File('${directory.path}${Platform.pathSeparator}numflow.json'),
       );
@@ -22,9 +26,11 @@ class IoPersistence implements LocalPersistence {
     }
   }
 
-  static Directory _appDataDirectory() {
+  static Future<Directory> _appDataDirectory() async {
     String? base;
-    if (Platform.isWindows) {
+    if (Platform.isAndroid) {
+      base = await _platformChannel.invokeMethod<String>('getAppDataDir');
+    } else if (Platform.isWindows) {
       base = Platform.environment['APPDATA'] ??
           Platform.environment['USERPROFILE'];
     } else {
@@ -36,7 +42,7 @@ class IoPersistence implements LocalPersistence {
     final dir = Directory(
       '${root.path}${Platform.pathSeparator}numflow',
     );
-    if (!dir.existsSync()) dir.createSync(recursive: true);
+    if (!await dir.exists()) await dir.create(recursive: true);
     return dir;
   }
 

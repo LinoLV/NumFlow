@@ -40,7 +40,7 @@ const CalcException _tooLargeError = CalcException('The result is too large');
 
 double evaluateValue(
   String input, {
-  NumberGrouping grouping = NumberGrouping.indian,
+  NumberGrouping grouping = NumberGrouping.international,
 }) {
   final expression = input.trim();
   if (expression.isEmpty) throw _emptyError;
@@ -54,7 +54,7 @@ double evaluateValue(
 
 String evaluateExpression(
   String input, {
-  NumberGrouping grouping = NumberGrouping.indian,
+  NumberGrouping grouping = NumberGrouping.international,
 }) => formatNumber(
       evaluateValue(input, grouping: grouping),
       grouping: grouping,
@@ -62,7 +62,7 @@ String evaluateExpression(
 
 String formatNumber(
   double value, {
-  NumberGrouping grouping = NumberGrouping.indian,
+  NumberGrouping grouping = NumberGrouping.international,
 }) {
   if (value.isNaN || value.isInfinite) return 'Error';
   if (value == 0 || value.abs() < 5e-11) value = 0;
@@ -129,7 +129,7 @@ String _groupInternationalInteger(String integer) {
 
 String normalizeShortcuts(
   String expression, {
-  NumberGrouping grouping = NumberGrouping.indian,
+  NumberGrouping grouping = NumberGrouping.international,
 }) => _rewriteShortcuts(
       expression,
       onlyCompleted: false,
@@ -138,7 +138,7 @@ String normalizeShortcuts(
 
 String normalizeTypedShortcuts(
   String expression, {
-  NumberGrouping grouping = NumberGrouping.indian,
+  NumberGrouping grouping = NumberGrouping.international,
 }) => _rewriteShortcuts(
       expression,
       onlyCompleted: true,

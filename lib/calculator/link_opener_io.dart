@@ -1,16 +1,17 @@
 import 'dart:io';
 
+import 'package:flutter/services.dart';
+
+const MethodChannel _platformChannel = MethodChannel('com.linolv.numflow/platform');
+
 Future<bool> openLink(String url) async {
   try {
     if (Platform.isAndroid) {
-      final result = await Process.run('am', [
-        'start',
-        '-a',
-        'android.intent.action.VIEW',
-        '-d',
-        url,
-      ]);
-      return result.exitCode == 0;
+      final opened = await _platformChannel.invokeMethod<bool>(
+        'openLink',
+        <String, Object?>{'url': url},
+      );
+      return opened ?? false;
     }
     if (Platform.isWindows) {
       final result = await Process.run('cmd', ['/c', 'start', '', url]);

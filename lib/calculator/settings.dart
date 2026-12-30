@@ -15,7 +15,7 @@ class AppSettings {
   const AppSettings({
     this.themeId = 'midnight',
     this.layoutMode = LayoutMode.traditional,
-    this.grouping = NumberGrouping.indian,
+    this.grouping = NumberGrouping.international,
     this.fontScale = 1.0,
     this.showShortcutBar = true,
     this.hapticFeedback = true,
@@ -60,7 +60,7 @@ class AppSettings {
         layoutMode: LayoutMode.values.asNameMap()[json['layoutMode']] ??
             LayoutMode.traditional,
         grouping: NumberGrouping.values.asNameMap()[json['grouping']] ??
-            NumberGrouping.indian,
+            NumberGrouping.international,
         fontScale: (json['fontScale'] as num?)?.toDouble().clamp(0.8, 1.4) ?? 1.0,
         showShortcutBar: json['showShortcutBar'] as bool? ?? true,
         hapticFeedback: json['hapticFeedback'] as bool? ?? true,

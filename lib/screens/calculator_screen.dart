@@ -136,7 +136,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                   padding: const EdgeInsets.fromLTRB(10, 6, 0, 6),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(10),
-                    child: Image.asset('icon.png', fit: BoxFit.cover),
+                    child: Image.asset('icon.png', fit: BoxFit.contain),
                   ),
                 ),
                 title: const Text('NumFlow'),

@@ -5,36 +5,40 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('Indian grouping and shortcuts', () {
+    const indian = NumberGrouping.indian;
+
     test('k, l, m, c, b and t map to the expected values', () {
-      expect(evaluateExpression('1k'), '1,000');
-      expect(evaluateExpression('1l'), '1,00,000');
-      expect(evaluateExpression('10l'), '10,00,000');
-      expect(evaluateExpression('1m'), '10,00,000');
-      expect(evaluateValue('10l'), evaluateValue('1m'));
-      expect(evaluateExpression('1c'), '1,00,00,000');
-      expect(evaluateValue('1c'), evaluateValue('10m'));
-      expect(evaluateExpression('1b'), '1,00,00,00,000');
-      expect(evaluateExpression('1t'), '10,00,00,00,00,000');
+      expect(evaluateExpression('1k', grouping: indian), '1,000');
+      expect(evaluateExpression('1l', grouping: indian), '1,00,000');
+      expect(evaluateExpression('10l', grouping: indian), '10,00,000');
+      expect(evaluateExpression('1m', grouping: indian), '10,00,000');
+      expect(evaluateValue('10l', grouping: indian),
+          evaluateValue('1m', grouping: indian));
+      expect(evaluateExpression('1c', grouping: indian), '1,00,00,000');
+      expect(evaluateValue('1c', grouping: indian),
+          evaluateValue('10m', grouping: indian));
+      expect(evaluateExpression('1b', grouping: indian), '1,00,00,00,000');
+      expect(evaluateExpression('1t', grouping: indian), '10,00,00,00,00,000');
     });
 
     test('shortcuts work inside expressions', () {
-      expect(evaluateExpression('1l + 10l'), '11,00,000');
-      expect(evaluateExpression('1m + 500k'), '15,00,000');
-      expect(evaluateExpression('1.5l × 2'), '3,00,000');
-      expect(evaluateExpression('(1m + 1) × 2'), '20,00,002');
-      expect(evaluateExpression('1 l + 1'), '1,00,001');
-      expect(evaluateExpression('1c + 50l'), '1,50,00,000');
-      expect(evaluateExpression('2M + 1B'), '1,00,20,00,000');
-      expect(evaluateExpression('1t + 1b'), '10,01,00,00,00,000');
+      expect(evaluateExpression('1l + 10l', grouping: indian), '11,00,000');
+      expect(evaluateExpression('1m + 500k', grouping: indian), '15,00,000');
+      expect(evaluateExpression('1.5l × 2', grouping: indian), '3,00,000');
+      expect(evaluateExpression('(1m + 1) × 2', grouping: indian), '20,00,002');
+      expect(evaluateExpression('1 l + 1', grouping: indian), '1,00,001');
+      expect(evaluateExpression('1c + 50l', grouping: indian), '1,50,00,000');
+      expect(evaluateExpression('2M + 1B', grouping: indian), '1,00,20,00,000');
+      expect(evaluateExpression('1t + 1b', grouping: indian), '10,01,00,00,00,000');
     });
 
     test('formatNumber uses Indian digit grouping', () {
-      expect(formatNumber(1000), '1,000');
-      expect(formatNumber(100000), '1,00,000');
-      expect(formatNumber(1000000), '10,00,000');
-      expect(formatNumber(12345678), '1,23,45,678');
-      expect(formatNumber(1234.5), '1,234.5');
-      expect(formatNumber(-1234567), '-12,34,567');
+      expect(formatNumber(1000, grouping: indian), '1,000');
+      expect(formatNumber(100000, grouping: indian), '1,00,000');
+      expect(formatNumber(1000000, grouping: indian), '10,00,000');
+      expect(formatNumber(12345678, grouping: indian), '1,23,45,678');
+      expect(formatNumber(1234.5, grouping: indian), '1,234.5');
+      expect(formatNumber(-1234567, grouping: indian), '-12,34,567');
     });
   });
 
@@ -65,7 +69,7 @@ void main() {
       expect(evaluateExpression('-2^2'), '-4');
       expect(evaluateExpression('50%'), '0.5');
       expect(evaluateExpression('1l × 50%'), '50,000');
-      expect(evaluateExpression('1,000,000 + 1'), '10,00,001');
+      expect(evaluateExpression('1,000,000 + 1'), '1,000,001');
     });
 
     test('reports friendly errors', () {
@@ -85,26 +89,26 @@ void main() {
 
   group('Shortcut normalization', () {
     test('normalizeShortcuts replaces all shortcuts', () {
-      expect(normalizeShortcuts('1l + 10l'), '1,00,000 + 10,00,000');
-      expect(normalizeShortcuts('1m+'), '10,00,000+');
-      expect(normalizeShortcuts('1c+'), '1,00,00,000+');
+      expect(normalizeShortcuts('1l + 10l'), '100,000 + 1,000,000');
+      expect(normalizeShortcuts('1m+'), '1,000,000+');
+      expect(normalizeShortcuts('1c+'), '10,000,000+');
       expect(normalizeShortcuts('1k×2'), '1,000×2');
       expect(
-        normalizeShortcuts('1m', grouping: NumberGrouping.international),
-        '1,000,000',
+        normalizeShortcuts('1m', grouping: NumberGrouping.indian),
+        '10,00,000',
       );
     });
 
     test('normalizeTypedShortcuts only expands completed shortcuts', () {
       expect(normalizeTypedShortcuts('1l'), '1l');
-      expect(normalizeTypedShortcuts('1l+'), '1,00,000+');
-      expect(normalizeTypedShortcuts('1l+10l'), '1,00,000+10l');
-      expect(normalizeTypedShortcuts('1l+10l×'), '1,00,000+10,00,000×');
+      expect(normalizeTypedShortcuts('1l+'), '100,000+');
+      expect(normalizeTypedShortcuts('1l+10l'), '100,000+10l');
+      expect(normalizeTypedShortcuts('1l+10l×'), '100,000+1,000,000×');
     });
 
     test('normalized expression still evaluates', () {
       final normalized = normalizeShortcuts('2m + 3 × 1.5m');
-      expect(evaluateExpression(normalized), '65,00,000');
+      expect(evaluateExpression(normalized), '6,500,000');
     });
   });
 
