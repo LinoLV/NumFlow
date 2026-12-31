@@ -19,7 +19,7 @@
 
 No internet permission, no accounts, no ads, no telemetry — every calculation happens locally on your device.
 
-## Download
+## Status
 
 | Platform | Status |
 | :--- | :--- |
