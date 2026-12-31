@@ -8,7 +8,7 @@
 ![Dart](https://custom-icon-badges.demolab.com/badge/Dart-3.14.4-0175C2?style=for-the-badge&logo=dart&logoColor=white)
 ![Offline](https://custom-icon-badges.demolab.com/badge/100%25%20Offline-No%20Internet-2ea44f?style=for-the-badge&logo=shield-check&logoColor=white)
 ![No Ads](https://custom-icon-badges.demolab.com/badge/Privacy-No%20Ads%20%7C%20No%20Telemetry-6f42c1?style=for-the-badge&logo=eye-closed&logoColor=white)
-
+[![Download](https://custom-icon-badges.demolab.com/badge/Download-Click%20Here-FFD166?style=for-the-badge&logo=download&logoColor=white)](https://github.com/linolv/numflow/releases/latest/)
 <br/>
 
 <img src="screenshot.png" alt="NumFlow v0.1 Screenshot" width="320" />
@@ -19,7 +19,7 @@
 
 No internet permission, no accounts, no ads, no telemetry — every calculation happens locally on your device.
 
-## Platform Support
+## Download
 
 | Platform | Status |
 | :--- | :--- |
